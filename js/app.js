@@ -121,9 +121,11 @@
   function setPlaceMsg(key, params) { placeMsg = key ? { key: key, params: params } : null; $('#place-msg').textContent = key ? t(key, params) : ''; }
   function placeErrorText() { return t('place_error', { place: placeMsg.params.place, reason: t(placeMsg.reason.key, placeMsg.reason.params) }); }
   function placeReason(err) {
-    if (typeof navigator.onLine === 'boolean' && !navigator.onLine) return { key: 'reason_offline' };
     if (err && err.name === 'AbortError') return { key: 'reason_place_timeout', params: { s: 8 } };
     if (err && err.status) return { key: 'reason_http', params: { code: err.status } };
+    // navigator.onLine is unreliable in headless/CI browsers (can be false with a working network),
+    // so it is only a last-resort hint for errors that carry no HTTP status of their own.
+    if (typeof navigator.onLine === 'boolean' && !navigator.onLine) return { key: 'reason_offline' };
     return { key: 'reason_network' };
   }
   function usePlace(p) {
@@ -167,7 +169,9 @@
   function reasonText(err) {
     if (!err) return '';
     if (err.rateLimited) return t('reason_429');
-    if (err.offline || (typeof navigator.onLine === 'boolean' && !navigator.onLine)) return t('reason_offline');
+    // Trust the error's own offline flag (set by fetchJson from the actual failure mode), not
+    // navigator.onLine, which headless/CI browsers can report as false even when the network works.
+    if (err.offline) return t('reason_offline');
     if (err.timedOut) return t('reason_timeout', { s: Math.round(F.TIMEOUT_MS / 1000) });
     if (err.status) return t('reason_http', { code: err.status });
     return t('reason_network');
@@ -182,7 +186,9 @@
     if (fcMeta.source === 'fallback') {
       var e = fcMeta.error || {};
       // Offline or a timed-out request gets its own plain message; the saved forecast stays on screen.
-      if (offline || e.offline) s.textContent = t('fc_offline', { asof: asOf(fcMeta.savedAt) });
+      // Trust the error's own offline flag (fetchJson sets it from the actual failure), not
+      // navigator.onLine, which headless/CI browsers can report as false even when the network works.
+      if (e.offline) s.textContent = t('fc_offline', { asof: asOf(fcMeta.savedAt) });
       else if (e.timedOut) s.textContent = t('fc_timeout', { s: Math.round(F.TIMEOUT_MS / 1000), asof: asOf(fcMeta.savedAt) });
       else s.textContent = t('fc_fallback', { reason: reasonText(e), asof: asOf(fcMeta.savedAt) });
       s.className = 'status status-warn';

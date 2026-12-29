@@ -6,6 +6,8 @@ BreatheEasy puts tomorrow's air forecast right next to your asthma action plan.
 
 When a kid gets diagnosed with asthma, the doctor hands the family a paper **asthma action plan** with green, yellow, and red zones. Tomorrow's ozone, particle pollution, and pollen numbers live in a separate weather app. BreatheEasy puts them on one screen, so you can check the night before, while there is still time to move practice indoors or pack your pre-exercise inhaler.
 
+AI coding tools wrote most of the code and tests under the author's direction; every AQI calculation, forecast fallback, and check is deterministic and verified by the automated test suite.
+
 ![BreatheEasy Air tab: tomorrow's forecast for Denver, CO with an AQI of 140 in the Unhealthy for sensitive groups category, driven by ozone, with EPA's advice for people with asthma](docs/hero.png)
 
 *The Air tab as it opens today, on the real Open-Meteo forecast for Denver, CO saved on 2026-10-10, with the app's clock set to the day before. Taken with headless Chromium on Dec 3, 2026.*
