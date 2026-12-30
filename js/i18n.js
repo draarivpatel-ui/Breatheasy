@@ -168,6 +168,7 @@
     // About / data
     about_h: 'Background',
     data_h: 'Your data', data_note: 'Everything stays in this browser (localStorage). There is no account or server, and nothing is tracked.',
+    ai_disclosure: 'AI coding tools wrote most of the code and tests under solo human direction.',
     export: 'Export my data (JSON)', wipe: 'Delete all my data', wipe_confirm: 'Delete your plan and all check-ins from this device?', wiped: 'All data deleted.',
     sources_h: 'Sources', limits_h: 'Limits',
     // Nov 15 benchmark / verification section
@@ -246,7 +247,7 @@
     md_integrity: 'SHA-256 integrity check (not a digital signature)',
     st_h: 'Workbench self-tests', st_run: 'Run self-tests', st_show: 'Show every check', st_hide: 'Hide every check',
     st_note: 'Runs in this page against the same modules: exact 80% / 50% zone edges, the diurnal-swing formula, the comparator non-worsening invariant, CSV escaping, tamper detection, FIPS 180-4 SHA-256 known answers and the URL-hash round trip.',
-    footer: 'Built for DSH Hacks V2 (Health + Data). Not medical advice.'
+    footer: 'Built for unihacks (Health + Data). Not medical advice.'
   };
 
   var es = {
@@ -410,6 +411,7 @@
     weight_col: 'Peso', feature_col: 'Condici\u00f3n', direction_col: 'Direcci\u00f3n', dir_up: 'm\u00e1s dif\u00edcil', dir_down: 'm\u00e1s f\u00e1cil',
     about_h: 'Contexto',
     data_h: 'Tus datos', data_note: 'Todo se queda en este navegador (localStorage). No hay cuenta ni servidor, y no se rastrea nada.',
+    ai_disclosure: 'Las herramientas de codificacion con IA escribieron la mayor parte del codigo y las pruebas bajo direccion humana individual.',
     export: 'Exportar mis datos (JSON)', wipe: 'Borrar todos mis datos', wipe_confirm: '\u00bfBorrar tu plan y todos tus registros de este dispositivo?', wiped: 'Se borraron todos los datos.',
     sources_h: 'Fuentes', limits_h: 'L\u00edmites',
     nav_verify: 'Verificaci\u00f3n',
@@ -501,7 +503,7 @@
     md_integrity: 'Revisi\u00f3n de integridad SHA-256 (no es una firma digital)',
     st_h: 'Autopruebas del panel', st_run: 'Ejecutar autopruebas', st_show: 'Mostrar cada comprobaci\u00f3n', st_hide: 'Ocultar cada comprobaci\u00f3n',
     st_note: 'Se ejecutan en esta p\u00e1gina sobre los mismos m\u00f3dulos: l\u00edmites exactos de zona 80% / 50%, la f\u00f3rmula de variaci\u00f3n diaria, la invariante de no empeorar del comparador, el escape CSV, la detecci\u00f3n de alteraciones, las respuestas conocidas SHA-256 de FIPS 180-4 y el viaje de ida y vuelta del fragmento de direcci\u00f3n.',
-    footer: 'Hecho para DSH Hacks V2 (Salud + Datos). No es consejo m\u00e9dico.'
+    footer: 'Hecho para unihacks (Salud + Datos). No es consejo m\u00e9dico.'
   };
 
   function t(lang, key, params) {

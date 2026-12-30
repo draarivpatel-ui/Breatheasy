@@ -9,7 +9,7 @@ const SAME_OK = new Set(['loc_denver', 'loc_minneapolis', 'loc_seattle', 'pm25',
 
 // Proper nouns, codes and terms that may appear in Spanish text as-is.
 const PROPER = ['BreatheEasy', 'Open-Meteo', 'Copernicus', 'CAMS', 'EPA', 'NHLBI', 'CDC', 'Brier', 'PM2.5', 'JSON', 'localStorage',
-  'DSH Hacks V2', 'Denver', 'Minneapolis', 'Seattle', 'CO', 'MN', 'WA', 'Phoenix', 'Delhi', 'PDF', 'L/min', 'smog', 'log-odds', 'SINTÉTICOS', 'SINTÉTICA', 'SINTÉTICO'];
+  'unihacks', 'Denver', 'Minneapolis', 'Seattle', 'CO', 'MN', 'WA', 'Phoenix', 'Delhi', 'PDF', 'L/min', 'smog', 'log-odds', 'SINTÉTICOS', 'SINTÉTICA', 'SINTÉTICO'];
 
 // Common English words that are not also Spanish words (so "no", "error", "plan", "real" are left out on purpose).
 const ENGLISH = ['the', 'and', 'you', 'your', 'with', 'for', 'of', 'is', 'are', 'this', 'that', 'from', 'to', 'on', 'at', 'it', 'be',

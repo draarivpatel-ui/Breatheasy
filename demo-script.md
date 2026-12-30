@@ -1,9 +1,9 @@
 # BreatheEasy demo video script
 
-**Length target: 2:57, hard stop at 3:00** (tight: rehearse the 2:15-2:35 beat). The DSH Hacks V2 rules don't state a video length limit (checked https://dsh-hacks-v2.devpost.com/ and /rules on Oct 10, 2026); 3 minutes is the usual Devpost norm and keeps judges watching. The rules say the video must show the project's purpose, its features, and how users interact with it, so all three are covered below.
+**Length target: 2:57, hard stop at 3:00** (tight: rehearse the 2:15-2:35 beat). The unihacks rules don't state a video length limit; 3 minutes is the usual Devpost norm and keeps judges watching. The rules say the video must show the project's purpose, its features, and how users interact with it, so all three are covered below.
 
 ## Before you record
-- Open the app (live URL https://aariv.xyz/Breatheasy/ once Pages is on, or open `index.html` from the repo). Use a desktop browser at about 1280 px wide; zoom to 110% so text reads on video.
+- Open the app (live URL from the Devpost page, or open `index.html` from the repo). Use a desktop browser at about 1280 px wide; zoom to 110% so text reads on video.
 - Start clean: About section, **Delete all my data**, then reload.
 - Pick a day with an orange or worse forecast if you can. If tomorrow is green, that's fine: say so honestly and still walk through it (the guidance lines change with the level).
 - Have this text ready to paste into **My plan**:

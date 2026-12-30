@@ -1,5 +1,5 @@
-// Devpost-claims check: every number the frozen DSH Hacks V2 page quotes (https://devpost.com/software/breatheeasy-7y9qpg,
-// submitted Oct 11, 2026) is re-computed here from the shipped code, so a later change cannot quietly make the page false.
+// Devpost-claims check: every number the frozen Devpost page quotes is re-computed here from the
+// shipped code, so a later change cannot quietly make the page false.
 const test = require('node:test'); const assert = require('node:assert/strict');
 const fs = require('node:fs'); const path = require('node:path');
 const F = require('../js/forecast.js'); const M = require('../js/model.js'); const D = require('../js/demo.js');

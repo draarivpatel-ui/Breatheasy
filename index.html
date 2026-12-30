@@ -11,12 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="BreatheEasy: tomorrow&#39;s air forecast next to your asthma action plan">
   <meta property="og:description" content="Matches the plan your doctor gave you to tomorrow&#39;s ozone, PM2.5 and pollen forecast. Private and on-device, English and Spanish, free.">
-  <meta property="og:url" content="https://aariv.xyz/Breatheasy/">
-  <meta property="og:image" content="https://aariv.xyz/Breatheasy/docs/hero.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="BreatheEasy air outlook: tomorrow&#39;s AQI, main pollutant, ozone, PM2.5 and what to do">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0f4c5c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Cpath d='M14 38c8 0 10-8 18-8s10 8 18 8M14 26c8 0 10-8 18-8s10 8 18 8' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest">
@@ -28,7 +23,7 @@
   (function () { try { var st = JSON.parse(localStorage.getItem('breatheeasy.v1') || 'null');
     var l = st && (st.lang === 'en' || st.lang === 'es') ? st.lang : ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
     if (l === 'es') { document.documentElement.lang = 'es'; document.documentElement.classList.add('i18n-wait'); } } catch (e) {} })();</script>
-  <link rel="stylesheet" href="styles.css?v=be-c9cad94bd0">
+  <link rel="stylesheet" href="styles.css?v=be-c4e72dfbaa">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
@@ -553,6 +548,7 @@
       <div class="card">
         <h3 data-i18n="data_h">Your data</h3>
         <p data-i18n="data_note">Everything stays in this browser (localStorage). There is no account or server, and nothing is tracked.</p>
+        <p data-i18n="ai_disclosure" class="fine">AI coding tools wrote most of the code and tests under solo human direction.</p>
         <div class="actions">
           <button type="button" class="btn ghost" id="export" data-i18n="export">Export my data (JSON)</button>
           <button type="button" class="btn danger" id="wipe" data-i18n="wipe">Delete all my data</button>
@@ -562,27 +558,27 @@
     </section>
   </main>
 
-  <footer class="foot"><div class="wrap"><p data-i18n="footer">Built for DSH Hacks V2 (Health + Data). Not medical advice.</p></div></footer>
+  <footer class="foot"><div class="wrap"><p data-i18n="footer">Built for unihacks (Health + Data). Not medical advice.</p></div></footer>
 
-  <script src="js/aqi.js?v=be-c9cad94bd0"></script>
-  <script src="js/zones.js?v=be-c9cad94bd0"></script>
-  <script src="js/pef.js?v=be-c9cad94bd0"></script>
-  <script src="js/triggers.js?v=be-c9cad94bd0"></script>
-  <script src="js/sign.js?v=be-c9cad94bd0"></script>
-  <script src="js/selftest.js?v=be-c9cad94bd0"></script>
-  <script src="js/forecast.js?v=be-c9cad94bd0"></script>
-  <script src="js/fccache.js?v=be-c9cad94bd0"></script>
-  <script src="js/model.js?v=be-c9cad94bd0"></script>
-  <script src="js/guidance.js?v=be-c9cad94bd0"></script>
-  <script src="js/demo.js?v=be-c9cad94bd0"></script>
-  <script src="js/validate.js?v=be-c9cad94bd0"></script>
-  <script src="js/benchmark.js?v=be-c9cad94bd0"></script>
-  <script src="js/judge.js?v=be-c9cad94bd0"></script>
-  <script src="js/ics.js?v=be-c9cad94bd0"></script>
-  <script src="js/share.js?v=be-c9cad94bd0"></script>
-  <script src="js/places.js?v=be-c9cad94bd0"></script>
-  <script src="js/i18n.js?v=be-c9cad94bd0"></script>
-  <script src="js/store.js?v=be-c9cad94bd0"></script>
-  <script src="js/app.js?v=be-c9cad94bd0"></script>
+  <script src="js/aqi.js?v=be-c4e72dfbaa"></script>
+  <script src="js/zones.js?v=be-c4e72dfbaa"></script>
+  <script src="js/pef.js?v=be-c4e72dfbaa"></script>
+  <script src="js/triggers.js?v=be-c4e72dfbaa"></script>
+  <script src="js/sign.js?v=be-c4e72dfbaa"></script>
+  <script src="js/selftest.js?v=be-c4e72dfbaa"></script>
+  <script src="js/forecast.js?v=be-c4e72dfbaa"></script>
+  <script src="js/fccache.js?v=be-c4e72dfbaa"></script>
+  <script src="js/model.js?v=be-c4e72dfbaa"></script>
+  <script src="js/guidance.js?v=be-c4e72dfbaa"></script>
+  <script src="js/demo.js?v=be-c4e72dfbaa"></script>
+  <script src="js/validate.js?v=be-c4e72dfbaa"></script>
+  <script src="js/benchmark.js?v=be-c4e72dfbaa"></script>
+  <script src="js/judge.js?v=be-c4e72dfbaa"></script>
+  <script src="js/ics.js?v=be-c4e72dfbaa"></script>
+  <script src="js/share.js?v=be-c4e72dfbaa"></script>
+  <script src="js/places.js?v=be-c4e72dfbaa"></script>
+  <script src="js/i18n.js?v=be-c4e72dfbaa"></script>
+  <script src="js/store.js?v=be-c4e72dfbaa"></script>
+  <script src="js/app.js?v=be-c4e72dfbaa"></script>
 </body>
 </html>

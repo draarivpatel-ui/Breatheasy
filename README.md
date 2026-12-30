@@ -1,6 +1,6 @@
 # BreatheEasy
 
-**Live demo:** https://aariv.xyz/Breatheasy/ (GitHub Pages). Add `?demo=1` for the labelled synthetic demo, or run it locally in one command, see [Run it](#run-it).
+**Live demo:** see the Devpost submission page for the hosted URL. Add `?demo=1` for the labelled synthetic demo, or run it locally in one command, see [Run it](#run-it).
 
 BreatheEasy puts tomorrow's air forecast right next to your asthma action plan.
 
@@ -14,7 +14,7 @@ AI coding tools wrote most of the code and tests under the author's direction; e
 
 ## Quick check for judges
 
-1. **Search a city.** Open **https://aariv.xyz/Breatheasy/** and search any city on the Air tab. Tomorrow's AQI, the main pollutant, and EPA's advice for it appear on one card.
+1. **Search a city.** Open the live demo (URL on the Devpost page) and search any city on the Air tab. Tomorrow's AQI, the main pollutant, and EPA's advice for it appear on one card.
 2. **Open the synthetic demo.** Tap **See it work on SYNTHETIC demo data** (or open `?demo=1`) to see the personal outlook on clearly labelled SYNTHETIC data. On the Insights tab, pick a logged day under **Explain a past day** to see what the model weighed for it. Switch **EN / ES** at the top.
 3. **Open the Workbench.** In **Peak-flow zone check**, enter a personal best and a morning reading to see your zone on the meter, then tap **Run self-tests** in the same tab. Open **Verification** and tap **Run the full suite** to recompute the benchmark in your browser.
 
@@ -30,7 +30,7 @@ All four rows below were verified on Dec 3, 2026. The first row ran on Node v26.
 To reproduce the first row (Node 18+; this installs the locked development dependency, jsdom, and nothing else):
 
 ```bash
-git clone https://github.com/draarivpatel-ui/Breatheasy && cd Breatheasy
+git clone <repo-url-from-devpost-page> && cd Breatheasy
 npm ci
 npm test
 ```
@@ -64,7 +64,7 @@ The app itself has no dependencies. Every other suite is listed under [Tests](#t
 
 It works in English and Spanish on phones and laptops. There is no account, no backend server, and no tracking; everything stays in your browser's `localStorage`.
 
-Built for **DSH Hacks V2** (theme: Health + Data), and extended since with the Workbench tab, signed exports, and the Verification suite.
+Built for **unihacks** (theme: Health + Data), and extended since with the Workbench tab, signed exports, and the Verification suite.
 
 > **Not medical advice.** BreatheEasy helps you follow the plan your doctor wrote. It does not diagnose, prescribe, or replace medical care. Trouble walking or talking from shortness of breath, or lips or fingernails that are blue, pale, or gray: call 911 (CDC Asthma Action Plan, 2024).
 

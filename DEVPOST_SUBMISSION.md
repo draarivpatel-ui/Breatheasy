@@ -79,8 +79,8 @@ JavaScript (plain, no framework), HTML, CSS, the Open-Meteo Air Quality, Weather
 
 ## Try it out
 
-- Live app at https://aariv.xyz/Breatheasy/ (add `?demo=1` to the address for the labelled synthetic demo)
-- Source code at https://github.com/draarivpatel-ui/Breatheasy
+- Live app: see the project links on this Devpost page (add `?demo=1` to the address for the labelled synthetic demo)
+- Source code: see the repository link on this Devpost page
 
 ## Where each number comes from
 
