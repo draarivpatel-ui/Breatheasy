@@ -398,3 +398,23 @@ html.i18n-wait body { visibility: hidden; animation: i18n-reveal 0s linear 3s fo
   .verify-table th, .verify-table td { padding: 4px 5px; }
   .verify-pre { font-size: .74rem; padding: 9px; }
 }
+
+/* ---------- Onboarding checklist ---------- */
+.onboard { border-left: 4px solid #0f4c5c; }
+.onboard-steps { list-style: none; padding: 0; margin: 0 0 12px; }
+.onboard-steps li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; font-size: .95rem; }
+.onboard-check { flex: 0 0 20px; width: 20px; height: 20px; border: 2px solid #999; border-radius: 50%; margin-top: 1px; position: relative; }
+.onboard-steps li.done .onboard-check { background: #2e7d32; border-color: #2e7d32; }
+.onboard-steps li.done .onboard-check::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.onboard-steps li.done span:last-child { color: #666; text-decoration: line-through; }
+
+/* ---------- What-if scenario lab ---------- */
+.whatif-field { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr) 3em; align-items: center; gap: 8px; margin-bottom: 8px; }
+.whatif-field label { font-size: .88rem; }
+.whatif-field input[type="range"] { width: 100%; min-height: 44px; }
+.whatif-val { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.whatif-risk { font-size: 1.1rem; font-weight: 600; margin: 12px 0; padding: 8px 12px; border-radius: 6px; background: #f0f4f8; }
+
+/* ---------- Data import ---------- */
+#import-box { margin-top: 12px; }
+#import-text { width: 100%; font-family: monospace; font-size: .82rem; }

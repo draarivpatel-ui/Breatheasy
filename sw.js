@@ -8,12 +8,13 @@
  *  - Other origins (the Open-Meteo forecast APIs): never cached here. js/fccache.js keeps the last good
  *    forecast per place in localStorage (30 min fresh, 3 h fallback) and labels its age honestly.
  */
-var VERSION = 'be-c95788a8b0';
+var VERSION = 'be-a2449ed982';
 var CACHE = 'breatheeasy-' + VERSION;
 var ASSETS = [
   'styles.css', 'js/aqi.js', 'js/zones.js', 'js/pef.js', 'js/triggers.js', 'js/sign.js', 'js/selftest.js',
   'js/forecast.js', 'js/fccache.js', 'js/model.js', 'js/guidance.js', 'js/demo.js',
-  'js/validate.js', 'js/benchmark.js', 'js/judge.js', 'js/ics.js', 'js/share.js', 'js/places.js', 'js/i18n.js', 'js/store.js', 'js/app.js'
+  'js/validate.js', 'js/benchmark.js', 'js/judge.js', 'js/ics.js', 'js/share.js', 'js/places.js', 'js/i18n.js', 'js/store.js',
+  'js/import.js', 'js/whatif.js', 'js/app.js'
 ];
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png'].concat(ASSETS.map(function (a) { return a + '?v=' + VERSION; }));

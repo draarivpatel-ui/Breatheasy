@@ -247,7 +247,38 @@
     md_integrity: 'SHA-256 integrity check (not a digital signature)',
     st_h: 'Workbench self-tests', st_run: 'Run self-tests', st_show: 'Show every check', st_hide: 'Hide every check',
     st_note: 'Runs in this page against the same modules: exact 80% / 50% zone edges, the diurnal-swing formula, the comparator non-worsening invariant, CSV escaping, tamper detection, FIPS 180-4 SHA-256 known answers and the URL-hash round trip.',
-    footer: 'Built for unihacks (Health + Data). Not medical advice.'
+    footer: 'Built for unihacks (Health + Data). Not medical advice.',
+    // Data import
+    import_btn: 'Import data (JSON)',
+    import_label: 'Paste a BreatheEasy JSON export below to restore it on this device.',
+    import_run: 'Import data',
+    import_ok: 'Imported {n} check-ins and your plan.',
+    import_ok_dropped: 'Imported {n} check-ins ({d} invalid rows were dropped).',
+    import_not_json: 'That is not valid JSON text.',
+    import_not_object: 'That JSON is not an object.',
+    import_not_export: 'That JSON is not a BreatheEasy export (no plan or entries found).',
+    import_confirm: 'Replace your current plan and check-ins with the imported data?',
+    import_empty: 'Paste a JSON export first.',
+    // What-if scenario lab
+    whatif_h: 'What-if scenario lab',
+    whatif_intro: 'Adjust the conditions below and see what your model would predict for a day like that.',
+    whatif_no_model: 'Load the synthetic demo or log 14 days to train the model, then the scenario lab appears here.',
+    whatif_ozone: 'Ozone AQI',
+    whatif_pm25: 'PM2.5 AQI',
+    whatif_pollen: 'Pollen level',
+    whatif_temp: 'High temperature (F)',
+    whatif_humidity: 'Humidity (%)',
+    whatif_prevbad: 'Yesterday was a rough day',
+    whatif_risk: 'Predicted rough-day risk: {p}% ({band})',
+    whatif_reset: 'Reset to forecast values',
+    whatif_contrib_h: 'What pushed the prediction',
+    // Onboarding checklist
+    onboard_h: 'Get started in 3 steps',
+    onboard_step1: 'Enter your personal best peak flow in My plan',
+    onboard_step2: 'Copy your doctor\u2019s green, yellow and red zone text into My plan',
+    onboard_step3: 'Log your first daily check-in',
+    onboard_dismiss: 'Dismiss',
+    onboard_done: 'All set. Your plan and forecast are on one screen.'
   };
 
   var es = {
@@ -503,7 +534,38 @@
     md_integrity: 'Revisi\u00f3n de integridad SHA-256 (no es una firma digital)',
     st_h: 'Autopruebas del panel', st_run: 'Ejecutar autopruebas', st_show: 'Mostrar cada comprobaci\u00f3n', st_hide: 'Ocultar cada comprobaci\u00f3n',
     st_note: 'Se ejecutan en esta p\u00e1gina sobre los mismos m\u00f3dulos: l\u00edmites exactos de zona 80% / 50%, la f\u00f3rmula de variaci\u00f3n diaria, la invariante de no empeorar del comparador, el escape CSV, la detecci\u00f3n de alteraciones, las respuestas conocidas SHA-256 de FIPS 180-4 y el viaje de ida y vuelta del fragmento de direcci\u00f3n.',
-    footer: 'Hecho para unihacks (Salud + Datos). No es consejo m\u00e9dico.'
+    footer: 'Hecho para unihacks (Salud + Datos). No es consejo m\u00e9dico.',
+    // Importaci\u00f3n de datos
+    import_btn: 'Importar datos (JSON)',
+    import_label: 'Pega abajo una exportaci\u00f3n JSON de BreatheEasy para restaurarla en este dispositivo.',
+    import_run: 'Importar datos',
+    import_ok: 'Se importaron {n} registros y tu plan.',
+    import_ok_dropped: 'Se importaron {n} registros (se descartaron {d} filas no v\u00e1lidas).',
+    import_not_json: 'Eso no es texto JSON v\u00e1lido.',
+    import_not_object: 'Ese JSON no es un objeto.',
+    import_not_export: 'Ese JSON no es una exportaci\u00f3n de BreatheEasy (no se encontr\u00f3 plan ni registros).',
+    import_confirm: '\u00bfReemplazar tu plan y registros actuales con los datos importados?',
+    import_empty: 'Pega primero una exportaci\u00f3n JSON.',
+    // Laboratorio de escenarios hipot\u00e9ticos
+    whatif_h: 'Laboratorio de escenarios hipot\u00e9ticos',
+    whatif_intro: 'Ajusta las condiciones de abajo y mira qu\u00e9 predecir\u00eda tu modelo para un d\u00eda as\u00ed.',
+    whatif_no_model: 'Carga la demostraci\u00f3n sint\u00e9tica o registra 14 d\u00edas para entrenar el modelo; el laboratorio aparece aqu\u00ed.',
+    whatif_ozone: 'ICA de ozono',
+    whatif_pm25: 'ICA de PM2.5',
+    whatif_pollen: 'Nivel de polen',
+    whatif_temp: 'Temperatura m\u00e1xima (F)',
+    whatif_humidity: 'Humedad (%)',
+    whatif_prevbad: 'Ayer fue un d\u00eda dif\u00edcil',
+    whatif_risk: 'Riesgo previsto de d\u00eda dif\u00edcil: {p}% ({band})',
+    whatif_reset: 'Restablecer a los valores del pron\u00f3stico',
+    whatif_contrib_h: 'Qu\u00e9 impuls\u00f3 la predicci\u00f3n',
+    // Lista de inicio
+    onboard_h: 'Empieza en 3 pasos',
+    onboard_step1: 'Escribe tu mejor puntuaci\u00f3n de flujo m\u00e1ximo en Mi plan',
+    onboard_step2: 'Copia el texto de las zonas verde, amarilla y roja de tu m\u00e9dico en Mi plan',
+    onboard_step3: 'Haz tu primer registro diario',
+    onboard_dismiss: 'Descartar',
+    onboard_done: 'Todo listo. Tu plan y el pron\u00f3stico est\u00e1n en una sola pantalla.'
   };
 
   function t(lang, key, params) {

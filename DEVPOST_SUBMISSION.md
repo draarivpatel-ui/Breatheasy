@@ -25,6 +25,9 @@ BreatheEasy is a static web app that puts tomorrow's air forecast next to the as
 - **Insights.** A small logistic regression trains on the user's own check-ins, in the browser. It explains each prediction as a list of contributions that add up exactly to the model's log-odds, and it waits for 14 logged days with some good and some rough days before it predicts.
 - **Workbench.** A peak-flow zone meter, a 14-day trend, a trigger-exposure comparator, signed exports with an in-page integrity check, and 50 self-tests that run on the page.
 - **Verification.** A 76-check benchmark recomputed on the device, with every result shown in a table.
+- **What-if lab.** Drag sliders for tomorrow's conditions and watch the model's risk prediction and per-feature contributions update live.
+- **Data portability.** Export a JSON copy and import it back on any device, with every field validated against the same guards that clean up older saved data.
+- **Onboarding.** A dismissible 3-step checklist guides new users through entering their personal best, copying their plan zones, and logging their first check-in.
 
 It works in English and Spanish, on phones and laptops. There is no account, no backend server, no API key, and no tracking. Plan text and check-ins stay in the browser's local storage.
 
@@ -37,7 +40,7 @@ BreatheEasy is plain HTML, CSS, and JavaScript with no framework, no build step,
 - **Model.** `js/model.js` is a hand-written L2-regularised logistic regression trained by gradient descent on the device.
 - **Signed exports.** `js/sign.js` computes SHA-256 in plain JavaScript and is checked against the FIPS 180-4 known-answer vectors, including the one-million-letter vector.
 - **Offline.** The app is installable. A service worker keeps the app shell available with no signal and never caches forecast data.
-- **Tests.** Node's built-in test runner runs 426 unit and DOM tests, Playwright drives headless Chromium for 192 end-to-end checks, and axe-core checks accessibility.
+- **Tests.** Node's built-in test runner runs 457 unit and DOM tests, Playwright drives headless Chromium for 192 end-to-end checks, and axe-core checks accessibility.
 
 ## Challenges
 
@@ -69,9 +72,9 @@ BreatheEasy is plain HTML, CSS, and JavaScript with no framework, no build step,
 
 ## What's next
 
-- Importing an exported copy of the data back into the app. Export exists today, and the README records that import does not.
 - A pollen forecast for the United States, if a free source that needs no key and allows browser calls becomes available.
-- A recorded walkthrough of the Workbench and Verification tabs.
+- A recorded walkthrough of the Workbench, Verification, and What-if tabs.
+- Multi-profile support for families managing asthma for more than one child.
 
 ## Built with
 
@@ -90,7 +93,7 @@ Verified Dec 3, 2026 unless a source is named.
 
 | Number | Source |
 |---|---|
-| 426 unit and DOM tests passed | `npm test` on Node v26.8.1 |
+| 457 unit and DOM tests passed | `npm test` on Node v26.8.1 |
 | 192 headless-Chromium checks passed | `python3 tests/e2e.py` |
 | 76 benchmark checks passed | `node -e "console.log(require('./js/benchmark.js').run().passed)"` |
 | 50 self-tests passed | `node -e "console.log(require('./js/selftest.js').run().passed)"` |

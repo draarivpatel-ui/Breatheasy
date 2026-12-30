@@ -3,7 +3,8 @@
   'use strict';
   var AQI = window.BE_AQI, Z = window.BE_Zones, F = window.BE_Forecast, M = window.BE_Model,
     G = window.BE_Guidance, P = window.BE_Places, FC = window.BE_FcCache, DEMO = window.BE_Demo, V = window.BE_Validate, BM = window.BE_Benchmark, ICS = window.BE_ICS, I = window.BE_I18N, SH = window.BE_Share, ST = window.BE_Store,
-    PEF = window.BE_Pef, TG = window.BE_Triggers, SG = window.BE_Sign, SELF = window.BE_Selftest, J = window.BE_Judge;
+    PEF = window.BE_Pef, TG = window.BE_Triggers, SG = window.BE_Sign, SELF = window.BE_Selftest, J = window.BE_Judge,
+    IMP = window.BE_Import, WI = window.BE_WhatIf;
 
   var KEY = 'breatheeasy.v1', DEMO_KEY = 'breatheeasy.demo.v1', FC_KEY = 'breatheeasy.forecast.v1', WB_KEY = 'breatheeasy.workbench.v1';
   var PLACES = {
@@ -47,6 +48,7 @@
   var selfResult = null, selfRunning = false; // workbench self-tests, run on demand
   var wbHashMsg = null; // i18n key set by applyHashPreset; renderPef keeps it visible
   var judge = { running: false, done: false, script: null, phase: -1, phaseAt: 0, timers: [], ticker: null };
+  var onboardDismissed = load('breatheeasy.onboard.v1', false) === true;
 
   // Allow a fixed "today" for demos/tests: ?today=YYYY-MM-DD
   var qs = new URLSearchParams(location.search);
@@ -778,7 +780,102 @@
     var r = $('.tabs-row'); if (!r) return;
     r.classList.toggle('more', r.scrollLeft + r.clientWidth < r.scrollWidth - 2);
   }
-  function renderAll() { applyI18n(); tabCue(); renderJudgeProof(); renderThresholds(); renderPlanCard(); renderStrip(); renderInsights(); renderTrust(); renderBenchmark(); renderWorkbench(); }
+
+  /* ---------- Onboarding checklist ---------- */
+  function renderOnboarding() {
+    var box = $('#onboarding');
+    if (!box) return;
+    var step1 = !!(state.plan && state.plan.personalBest);
+    var step2 = !!(state.plan && (state.plan.green || state.plan.yellow || state.plan.red));
+    var step3 = state.entries.length > 0;
+    var allDone = step1 && step2 && step3;
+    // Show only when not dismissed and not all steps are done.
+    box.hidden = onboardDismissed || allDone;
+    if (box.hidden) return;
+    $('#onboard-step1').className = step1 ? 'done' : '';
+    $('#onboard-step2').className = step2 ? 'done' : '';
+    $('#onboard-step3').className = step3 ? 'done' : '';
+    $('#onboard-done-msg').hidden = !allDone;
+  }
+
+  /* ---------- What-if scenario lab ---------- */
+  function whatifInputs() {
+    return {
+      aqiO3: Number($('#wi-o3').value),
+      aqiPM25: Number($('#wi-pm25').value),
+      pollenLevel: Number($('#wi-pollen').value),
+      tempMaxF: Number($('#wi-temp').value),
+      humidity: Number($('#wi-humidity').value),
+      prevBad: $('#wi-prevbad').checked ? 1 : 0
+    };
+  }
+  function renderWhatIf() {
+    var card = $('#whatif-card');
+    if (!card) return;
+    var tr = trained();
+    var ready = tr.status === 'ready';
+    card.hidden = false;
+    $('#whatif-no-model').hidden = ready;
+    $('#whatif-controls').hidden = !ready;
+    $('#whatif-risk').hidden = !ready;
+    $('#whatif-contrib').hidden = !ready;
+    $('#whatif-reset').hidden = !ready;
+    if (!ready) return;
+    // Update slider value labels.
+    ['o3', 'pm25', 'pollen', 'temp', 'humidity'].forEach(function (k) {
+      var el2 = $('#wi-' + k);
+      if (el2) $('#wi-' + k + '-val').textContent = el2.value;
+    });
+    var result = WI.predict(tr, whatifInputs());
+    if (!result) return;
+    $('#whatif-risk').textContent = t('whatif_risk', { p: Math.round(result.p * 100), band: t('risk_' + result.band) });
+    var ul = $('#whatif-contrib-list');
+    ul.innerHTML = '';
+    result.contributions.slice(0, 6).forEach(function (c) {
+      var v = c.value == null ? '-' : c.key === 'pollenLevel' ? t('pollen_' + c.value) : c.key === 'prevBad' ? (c.value ? t('dir_up') : t('dir_down')) : String(Math.round(c.value * 10) / 10);
+      ul.appendChild(el('li', { class: c.contribution >= 0 ? 'up' : 'down' },
+        t('f_' + c.feature) + ': ' + v + ' -> ' + (c.contribution >= 0 ? '+' : '') + c.contribution.toFixed(2)));
+    });
+    $('#whatif-contrib').hidden = false;
+  }
+  function resetWhatIf() {
+    var d = dayFor(TOMORROW) || {};
+    var src = trainingEntries();
+    var prev = src.filter(function (e) { return e.date === addDays(TOMORROW, -1); })[0];
+    $('#wi-o3').value = d.aqiO3 != null ? d.aqiO3 : 50;
+    $('#wi-pm25').value = d.aqiPM25 != null ? d.aqiPM25 : 50;
+    $('#wi-pollen').value = d.pollenLevel != null ? d.pollenLevel : 1;
+    $('#wi-temp').value = d.tempMaxF != null ? Math.round(d.tempMaxF) : 80;
+    $('#wi-humidity').value = d.humidity != null ? Math.round(d.humidity) : 50;
+    $('#wi-prevbad').checked = prev ? M.label(prev) === 1 : false;
+    renderWhatIf();
+  }
+
+  /* ---------- Data import ---------- */
+  function onImportToggle() {
+    var box = $('#import-box');
+    box.hidden = !box.hidden;
+    if (!box.hidden) $('#import-text').focus();
+  }
+  function onImportRun() {
+    var text = $('#import-text').value, msg = $('#data-msg');
+    if (!text.trim()) { msg.textContent = t('import_empty'); msg.className = 'status status-warn'; return; }
+    var r = IMP.parseImport(text, navigator.language, Object.keys(PLACES));
+    if (!r.ok) { msg.textContent = t(r.error); msg.className = 'status status-warn'; return; }
+    if (!window.confirm(t('import_confirm'))) return;
+    // Merge: imported plan and entries replace current ones.
+    state.plan = r.plan;
+    state.entries = r.entries;
+    persist();
+    var key = r.dropped > 0 ? 'import_ok_dropped' : 'import_ok';
+    msg.textContent = t(key, { n: r.entries.length, d: r.dropped });
+    msg.className = 'status';
+    $('#import-box').hidden = true;
+    $('#import-text').value = '';
+    renderAll();
+  }
+
+  function renderAll() { applyI18n(); tabCue(); renderJudgeProof(); renderThresholds(); renderPlanCard(); renderStrip(); renderInsights(); renderTrust(); renderBenchmark(); renderWorkbench(); renderOnboarding(); renderWhatIf(); }
 
   /* ---------- Workbench: PEF zone meter, 14-day trend, comparator, signed exports ---------- */
 
@@ -1164,6 +1261,19 @@
       persist(); renderPlanForm(); $('#ci-result').hidden = true; formErr = { ci: null, plan: null }; planSaved = false; wiped = true; $('#data-msg').textContent = t('wiped'); renderAll(); fetchForecast();
     });
     $('#judge-run').addEventListener('click', startJudge);
+    /* Onboarding */
+    $('#onboard-dismiss').addEventListener('click', function () {
+      onboardDismissed = true; save('breatheeasy.onboard.v1', true); renderOnboarding();
+    });
+    /* What-if scenario lab */
+    ['#wi-o3', '#wi-pm25', '#wi-pollen', '#wi-temp', '#wi-humidity'].forEach(function (id) {
+      $(id).addEventListener('input', renderWhatIf);
+    });
+    $('#wi-prevbad').addEventListener('change', renderWhatIf);
+    $('#whatif-reset').addEventListener('click', resetWhatIf);
+    /* Data import */
+    $('#import-toggle').addEventListener('click', onImportToggle);
+    $('#import-run').addEventListener('click', onImportRun);
     if (qs.get('demo') === '1' && !demo) { demo = DEMO.generate(TODAY, 75, 400, 42); save(DEMO_KEY, demo); }
     xpToFields(wbExposure); // restore comparator inputs before any hash preset overwrites them
     applyHashPreset();

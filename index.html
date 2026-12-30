@@ -28,7 +28,7 @@
   (function () { try { var st = JSON.parse(localStorage.getItem('breatheeasy.v1') || 'null');
     var l = st && (st.lang === 'en' || st.lang === 'es') ? st.lang : ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
     if (l === 'es') { document.documentElement.lang = 'es'; document.documentElement.classList.add('i18n-wait'); } } catch (e) {} })();</script>
-  <link rel="stylesheet" href="styles.css?v=be-c95788a8b0">
+  <link rel="stylesheet" href="styles.css?v=be-a2449ed982">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
@@ -93,6 +93,20 @@
         <p class="proof-verdict" id="judge-verdict"></p>
         <p class="proof-detail" id="judge-detail"></p>
         <dl class="proof-metrics" id="judge-metrics"></dl>
+      </div>
+    </section>
+
+    <!-- ONBOARDING CHECKLIST -->
+    <section id="onboarding" class="card onboard" aria-labelledby="onboard-h" hidden>
+      <h2 id="onboard-h" data-i18n="onboard_h">Get started in 3 steps</h2>
+      <ol class="onboard-steps">
+        <li id="onboard-step1"><span class="onboard-check" aria-hidden="true"></span><span data-i18n="onboard_step1">Enter your personal best peak flow in My plan</span></li>
+        <li id="onboard-step2"><span class="onboard-check" aria-hidden="true"></span><span data-i18n="onboard_step2">Copy your doctor's green, yellow and red zone text into My plan</span></li>
+        <li id="onboard-step3"><span class="onboard-check" aria-hidden="true"></span><span data-i18n="onboard_step3">Log your first daily check-in</span></li>
+      </ol>
+      <p id="onboard-done-msg" class="status" role="status" aria-live="polite" hidden data-i18n="onboard_done">All set. Your plan and forecast are on one screen.</p>
+      <div class="actions no-print">
+        <button type="button" class="btn ghost" id="onboard-dismiss" data-i18n="onboard_dismiss">Dismiss</button>
       </div>
     </section>
 
@@ -322,6 +336,51 @@
         </div>
         <p class="fine" id="trust-brier"></p>
         <p class="fine" data-i18n="trust_limits">These numbers show the method works when a pattern exists. Real people are messier: a real log can be noisier, have triggers BreatheEasy does not measure, or have no pattern at all.</p>
+      </div>
+
+      <!-- WHAT-IF SCENARIO LAB -->
+      <div class="card" id="whatif-card" hidden>
+        <h3 data-i18n="whatif_h">What-if scenario lab</h3>
+        <p class="fine" data-i18n="whatif_intro">Adjust the conditions below and see what your model would predict for a day like that.</p>
+        <p id="whatif-no-model" class="fine" data-i18n="whatif_no_model" hidden>Load the synthetic demo or log 14 days to train the model, then the scenario lab appears here.</p>
+        <div id="whatif-controls">
+          <div class="field whatif-field">
+            <label for="wi-o3" data-i18n="whatif_ozone">Ozone AQI</label>
+            <input type="range" id="wi-o3" min="0" max="300" step="1" value="50">
+            <span class="whatif-val" id="wi-o3-val">50</span>
+          </div>
+          <div class="field whatif-field">
+            <label for="wi-pm25" data-i18n="whatif_pm25">PM2.5 AQI</label>
+            <input type="range" id="wi-pm25" min="0" max="300" step="1" value="50">
+            <span class="whatif-val" id="wi-pm25-val">50</span>
+          </div>
+          <div class="field whatif-field">
+            <label for="wi-pollen" data-i18n="whatif_pollen">Pollen level</label>
+            <input type="range" id="wi-pollen" min="0" max="3" step="1" value="1">
+            <span class="whatif-val" id="wi-pollen-val">1</span>
+          </div>
+          <div class="field whatif-field">
+            <label for="wi-temp" data-i18n="whatif_temp">High temperature (F)</label>
+            <input type="range" id="wi-temp" min="20" max="120" step="1" value="80">
+            <span class="whatif-val" id="wi-temp-val">80</span>
+          </div>
+          <div class="field whatif-field">
+            <label for="wi-humidity" data-i18n="whatif_humidity">Humidity (%)</label>
+            <input type="range" id="wi-humidity" min="0" max="100" step="1" value="50">
+            <span class="whatif-val" id="wi-humidity-val">50</span>
+          </div>
+          <div class="field check-inline">
+            <label><input type="checkbox" id="wi-prevbad"> <span data-i18n="whatif_prevbad">Yesterday was a rough day</span></label>
+          </div>
+        </div>
+        <p id="whatif-risk" class="whatif-risk" role="status" aria-live="polite"></p>
+        <div id="whatif-contrib" hidden>
+          <h4 data-i18n="whatif_contrib_h">What pushed the prediction</h4>
+          <ul id="whatif-contrib-list" class="why"></ul>
+        </div>
+        <div class="actions no-print">
+          <button type="button" class="btn ghost" id="whatif-reset" data-i18n="whatif_reset">Reset to forecast values</button>
+        </div>
       </div>
     </section>
 
@@ -556,7 +615,17 @@
         <p data-i18n="ai_disclosure" class="fine">AI coding tools wrote most of the code and tests under solo human direction.</p>
         <div class="actions">
           <button type="button" class="btn ghost" id="export" data-i18n="export">Export my data (JSON)</button>
+          <button type="button" class="btn ghost" id="import-toggle" data-i18n="import_btn">Import data (JSON)</button>
           <button type="button" class="btn danger" id="wipe" data-i18n="wipe">Delete all my data</button>
+        </div>
+        <div id="import-box" class="no-print" hidden>
+          <div class="field">
+            <label for="import-text" data-i18n="import_label">Paste a BreatheEasy JSON export below to restore it on this device.</label>
+            <textarea id="import-text" rows="6" spellcheck="false"></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="import-run" data-i18n="import_run">Import data</button>
+          </div>
         </div>
         <p id="data-msg" class="status" role="status" aria-live="polite"></p>
       </div>
@@ -565,25 +634,27 @@
 
   <footer class="foot"><div class="wrap"><p data-i18n="footer">Built for unihacks (Health + Data). Not medical advice.</p></div></footer>
 
-  <script src="js/aqi.js?v=be-c95788a8b0"></script>
-  <script src="js/zones.js?v=be-c95788a8b0"></script>
-  <script src="js/pef.js?v=be-c95788a8b0"></script>
-  <script src="js/triggers.js?v=be-c95788a8b0"></script>
-  <script src="js/sign.js?v=be-c95788a8b0"></script>
-  <script src="js/selftest.js?v=be-c95788a8b0"></script>
-  <script src="js/forecast.js?v=be-c95788a8b0"></script>
-  <script src="js/fccache.js?v=be-c95788a8b0"></script>
-  <script src="js/model.js?v=be-c95788a8b0"></script>
-  <script src="js/guidance.js?v=be-c95788a8b0"></script>
-  <script src="js/demo.js?v=be-c95788a8b0"></script>
-  <script src="js/validate.js?v=be-c95788a8b0"></script>
-  <script src="js/benchmark.js?v=be-c95788a8b0"></script>
-  <script src="js/judge.js?v=be-c95788a8b0"></script>
-  <script src="js/ics.js?v=be-c95788a8b0"></script>
-  <script src="js/share.js?v=be-c95788a8b0"></script>
-  <script src="js/places.js?v=be-c95788a8b0"></script>
-  <script src="js/i18n.js?v=be-c95788a8b0"></script>
-  <script src="js/store.js?v=be-c95788a8b0"></script>
-  <script src="js/app.js?v=be-c95788a8b0"></script>
+  <script src="js/aqi.js?v=be-a2449ed982"></script>
+  <script src="js/zones.js?v=be-a2449ed982"></script>
+  <script src="js/pef.js?v=be-a2449ed982"></script>
+  <script src="js/triggers.js?v=be-a2449ed982"></script>
+  <script src="js/sign.js?v=be-a2449ed982"></script>
+  <script src="js/selftest.js?v=be-a2449ed982"></script>
+  <script src="js/forecast.js?v=be-a2449ed982"></script>
+  <script src="js/fccache.js?v=be-a2449ed982"></script>
+  <script src="js/model.js?v=be-a2449ed982"></script>
+  <script src="js/guidance.js?v=be-a2449ed982"></script>
+  <script src="js/demo.js?v=be-a2449ed982"></script>
+  <script src="js/validate.js?v=be-a2449ed982"></script>
+  <script src="js/benchmark.js?v=be-a2449ed982"></script>
+  <script src="js/judge.js?v=be-a2449ed982"></script>
+  <script src="js/ics.js?v=be-a2449ed982"></script>
+  <script src="js/share.js?v=be-a2449ed982"></script>
+  <script src="js/places.js?v=be-a2449ed982"></script>
+  <script src="js/i18n.js?v=be-a2449ed982"></script>
+  <script src="js/store.js?v=be-a2449ed982"></script>
+  <script src="js/import.js?v=be-a2449ed982"></script>
+  <script src="js/whatif.js?v=be-a2449ed982"></script>
+  <script src="js/app.js?v=be-a2449ed982"></script>
 </body>
 </html>
