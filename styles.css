@@ -33,7 +33,6 @@ a:hover { color: var(--brand); }
 .logo rect { fill: var(--brand); }
 .logo path { stroke: #fff; stroke-width: 5; fill: none; stroke-linecap: round; }
 .name { margin: 0; line-height: 1.2; font-size: 1.35rem; color: var(--brand); }
-.tagline { margin: 0; font-size: .92rem; color: var(--muted); }
 .lang select { background: #fff; color: var(--ink); border: 1.5px solid #9fb3b8; border-radius: 4px; padding: 8px 10px; font: inherit; min-height: 44px; min-width: 76px; }
 .lang option { color: var(--ink); }
 .safety { background: #fff8e6; color: #3d2e00; border-bottom: 1px solid #f0dca0; font-size: .86rem; }
@@ -65,7 +64,7 @@ section { padding-top: 24px; }
 .judge-progress { width: min(280px, 100%); height: 7px; margin-top: 9px; overflow: hidden; border-radius: 999px; background: #dde8e8; }
 .judge-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--brand-2); transition: width .18s linear; }
 .judge-proof-card { display: flex; flex-direction: column; min-height: 210px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
-.proof-phase { color: var(--brand); font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.proof-phase { color: var(--brand); font-size: .85rem; font-weight: 700; }
 .proof-verdict { margin: 7px 0 0; color: var(--ink); font-size: 1.15rem; font-weight: 750; line-height: 1.25; }
 .proof-detail { margin: 7px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
 .proof-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: auto 0 0; padding-top: 14px; }
@@ -223,7 +222,6 @@ legend { font-weight: 700; padding: 0 6px; display: flex; align-items: center; g
   .logo { width: 28px; height: 28px; }
   .lang { display: none !important; }
   .top-row { padding-top: 2px; padding-bottom: 2px; }
-  .tagline { font-size: 8.5pt; }
   .safety { font-size: 9.5pt; }
   .safety p { margin: 2px 0; }
   main { padding-top: 0; padding-bottom: 0; }

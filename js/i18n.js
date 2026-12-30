@@ -2,7 +2,6 @@
 (function (root) {
   'use strict';
   var en = {
-    tagline: 'Tomorrow\u2019s air forecast next to your asthma action plan.',
     skip: 'Skip to main content',
     lang_label: 'Language',
     safety: 'BreatheEasy helps you follow the plan your doctor gave you. It does not diagnose, prescribe, or replace medical care.',
@@ -251,7 +250,6 @@
   };
 
   var es = {
-    tagline: 'El pron\u00f3stico del aire de ma\u00f1ana junto a tu plan de acci\u00f3n para el asma.',
     skip: 'Saltar al contenido principal',
     lang_label: 'Idioma',
     safety: 'BreatheEasy te ayuda a seguir el plan que te dio tu m\u00e9dico. No diagnostica, no receta y no reemplaza la atenci\u00f3n m\u00e9dica.',
