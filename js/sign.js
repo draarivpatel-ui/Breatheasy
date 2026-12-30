@@ -187,7 +187,7 @@
   }
 
   /* ---------------- CSV (RFC 4180 + formula-injection safe) ---------------- */
-  var INJECTION = /^[\s\u0085\u180E\u200B\u200C\u200D\u2060\uFEFF]*[=+\-@\t\r]/;
+  var INJECTION = /^[\s\u0085\u180E\u200B\u200C\u200D\u2060\uFEFF]*[=+\-@\t\r\uFF1D\uFF0B\uFF0D\uFF20]/;
   /** One cell: ' -prefix on a formula-leading char, then RFC 4180 quoting. */
   function csvCell(v) {
     var s = v == null ? '' : String(v);
