@@ -8,7 +8,7 @@
  *  - Other origins (the Open-Meteo forecast APIs): never cached here. js/fccache.js keeps the last good
  *    forecast per place in localStorage (30 min fresh, 3 h fallback) and labels its age honestly.
  */
-var VERSION = 'be-b2a9ce1dfa';
+var VERSION = 'be-c95788a8b0';
 var CACHE = 'breatheeasy-' + VERSION;
 var ASSETS = [
   'styles.css', 'js/aqi.js', 'js/zones.js', 'js/pef.js', 'js/triggers.js', 'js/sign.js', 'js/selftest.js',

@@ -50,3 +50,13 @@ test('sensitivity: more logged days -> better Brier; 14 days is the weakest poin
   assert.ok(rows.every(r => r.summary.brier >= last - 0.01), 'no size is much better than the largest');
   assert.ok(rows[rows.length - 1].summary.accuracy > rows[0].summary.accuracy);
 });
+test('reliability terminates on non-finite or huge bin counts', () => {
+  const preds = [{ p: 0.1, y: 0 }, { p: 0.9, y: 1 }];
+  [Infinity, 1e308, NaN, 'abc', null, undefined, -5, 0].forEach((bad) => {
+    const r = V.reliability(preds, bad);
+    assert.ok(Array.isArray(r.bins), 'bins=' + bad + ' returns an array');
+    assert.ok(r.bins.length >= 1 && r.bins.length <= 720, 'bins=' + bad + ' is bounded, got ' + r.bins.length);
+  });
+  assert.equal(V.reliability(preds, 5).bins.length, 5, 'valid bin count unchanged');
+  assert.equal(V.reliability(preds).bins.length, 5, 'default is 5');
+});

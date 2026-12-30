@@ -33,6 +33,9 @@
   /** Equal-width reliability bins over [0, 1]. Empty bins are kept with n = 0 so the plot is stable. */
   function reliability(preds, nBins) {
     nBins = nBins || 5;
+    // Fail closed on non-finite or absurd bin counts so the loop always terminates.
+    if (typeof nBins !== 'number' || !isFinite(nBins)) nBins = 5; else if (nBins > 720) nBins = 720;
+    nBins = Math.max(1, Math.floor(nBins));
     var bins = [];
     for (var b = 0; b < nBins; b++) bins.push({ lo: b / nBins, hi: (b + 1) / nBins, n: 0, sumP: 0, sumY: 0 });
     preds.forEach(function (r) {
