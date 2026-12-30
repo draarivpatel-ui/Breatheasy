@@ -40,9 +40,9 @@ GitHub Pages is still not enabled (see registry), so the PWA can't be installed 
 
 Not done: GitHub Pages still not enabled.
 
-## Cycle 3 · Sun Oct 11, 2026, ~11:15 AM ET (strict-judge review against the DSH Hacks V2 rubric)
+## Cycle 3 · Sun Oct 11, 2026, ~11:15 AM ET (strict-judge review against the event rubric)
 
-Rubric (dsh-hacks-v2.devpost.com): Idea (theme fit, innovation, impact if deployed), Implementation (does it work, technical challenge), Design (UX, interface), Presentation (problem clearly defined and addressed).
+Rubric (the event's Devpost page; the event has since been renamed to unihacks): Idea (theme fit, innovation, impact if deployed), Implementation (does it work, technical challenge), Design (UX, interface), Presentation (problem clearly defined and addressed).
 
 Judge's-eye gaps, ranked:
 1. **Impact / Implementation:** a global, online event with judges across the country, but the app only offered Denver, Minneapolis, Seattle or browser geolocation (often denied in judging setups). A judge could not see *their own* city's tomorrow card.

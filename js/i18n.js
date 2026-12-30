@@ -411,7 +411,7 @@
     weight_col: 'Peso', feature_col: 'Condici\u00f3n', direction_col: 'Direcci\u00f3n', dir_up: 'm\u00e1s dif\u00edcil', dir_down: 'm\u00e1s f\u00e1cil',
     about_h: 'Contexto',
     data_h: 'Tus datos', data_note: 'Todo se queda en este navegador (localStorage). No hay cuenta ni servidor, y no se rastrea nada.',
-    ai_disclosure: 'Las herramientas de codificacion con IA escribieron la mayor parte del codigo y las pruebas bajo direccion humana individual.',
+    ai_disclosure: 'Las herramientas de codificaci\u00f3n con IA escribieron la mayor parte del c\u00f3digo y las pruebas bajo direcci\u00f3n humana individual.',
     export: 'Exportar mis datos (JSON)', wipe: 'Borrar todos mis datos', wipe_confirm: '\u00bfBorrar tu plan y todos tus registros de este dispositivo?', wiped: 'Se borraron todos los datos.',
     sources_h: 'Fuentes', limits_h: 'L\u00edmites',
     nav_verify: 'Verificaci\u00f3n',

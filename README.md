@@ -1,12 +1,12 @@
 # BreatheEasy
 
-**Live demo:** see the Devpost submission page for the hosted URL. Add `?demo=1` for the labelled synthetic demo, or run it locally in one command, see [Run it](#run-it).
+**Live demo:** https://aariv.xyz/Breatheasy/ (GitHub Pages). Add `?demo=1` for the labelled synthetic demo, or run it locally in one command, see [Run it](#run-it).
 
 BreatheEasy puts tomorrow's air forecast right next to your asthma action plan.
 
 When a kid gets diagnosed with asthma, the doctor hands the family a paper **asthma action plan** with green, yellow, and red zones. Tomorrow's ozone, particle pollution, and pollen numbers live in a separate weather app. BreatheEasy puts them on one screen, so you can check the night before, while there is still time to move practice indoors or pack your pre-exercise inhaler.
 
-AI coding tools wrote most of the code and tests under the author's direction; every AQI calculation, forecast fallback, and check is deterministic and verified by the automated test suite.
+AI coding tools wrote most of the code and tests under solo human direction. Every AQI calculation, forecast fallback, and check is deterministic and verified by the automated test suite.
 
 ![BreatheEasy Air tab: tomorrow's forecast for Denver, CO with an AQI of 140 in the Unhealthy for sensitive groups category, driven by ozone, with EPA's advice for people with asthma](docs/hero.png)
 
@@ -14,7 +14,7 @@ AI coding tools wrote most of the code and tests under the author's direction; e
 
 ## Quick check for judges
 
-1. **Search a city.** Open the live demo (URL on the Devpost page) and search any city on the Air tab. Tomorrow's AQI, the main pollutant, and EPA's advice for it appear on one card.
+1. **Search a city.** Open **https://aariv.xyz/Breatheasy/** and search any city on the Air tab. Tomorrow's AQI, the main pollutant, and EPA's advice for it appear on one card.
 2. **Open the synthetic demo.** Tap **See it work on SYNTHETIC demo data** (or open `?demo=1`) to see the personal outlook on clearly labelled SYNTHETIC data. On the Insights tab, pick a logged day under **Explain a past day** to see what the model weighed for it. Switch **EN / ES** at the top.
 3. **Open the Workbench.** In **Peak-flow zone check**, enter a personal best and a morning reading to see your zone on the meter, then tap **Run self-tests** in the same tab. Open **Verification** and tap **Run the full suite** to recompute the benchmark in your browser.
 
@@ -30,7 +30,7 @@ All four rows below were verified on Dec 3, 2026. The first row ran on Node v26.
 To reproduce the first row (Node 18+; this installs the locked development dependency, jsdom, and nothing else):
 
 ```bash
-git clone <repo-url-from-devpost-page> && cd Breatheasy
+git clone https://github.com/draarivpatel-ui/Breatheasy && cd Breatheasy
 npm ci
 npm test
 ```
