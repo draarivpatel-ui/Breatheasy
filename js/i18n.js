@@ -272,6 +272,7 @@
     whatif_risk: 'Predicted rough-day risk: {p}% ({band})',
     whatif_reset: 'Reset to forecast values',
     whatif_contrib_h: 'What pushed the prediction',
+    whatif_note: 'Educational estimate from the model trained on your own check-ins (or the labelled synthetic demo). It shows what the model learned, not a medical prediction. Your doctor\u2019s plan always comes first.',
     // Onboarding checklist
     onboard_h: 'Get started in 3 steps',
     onboard_step1: 'Enter your personal best peak flow in My plan',
@@ -559,6 +560,7 @@
     whatif_risk: 'Riesgo previsto de d\u00eda dif\u00edcil: {p}% ({band})',
     whatif_reset: 'Restablecer a los valores del pron\u00f3stico',
     whatif_contrib_h: 'Qu\u00e9 impuls\u00f3 la predicci\u00f3n',
+    whatif_note: 'Estimaci\u00f3n educativa del modelo entrenado con tus propios registros (o la demostraci\u00f3n sint\u00e9tica etiquetada). Muestra lo que el modelo aprendi\u00f3, no una predicci\u00f3n m\u00e9dica. El plan de tu m\u00e9dico siempre va primero.',
     // Lista de inicio
     onboard_h: 'Empieza en 3 pasos',
     onboard_step1: 'Escribe tu mejor puntuaci\u00f3n de flujo m\u00e1ximo en Mi plan',

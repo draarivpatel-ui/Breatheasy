@@ -40,7 +40,7 @@ BreatheEasy is plain HTML, CSS, and JavaScript with no framework, no build step,
 - **Model.** `js/model.js` is a hand-written L2-regularised logistic regression trained by gradient descent on the device.
 - **Signed exports.** `js/sign.js` computes SHA-256 in plain JavaScript and is checked against the FIPS 180-4 known-answer vectors, including the one-million-letter vector.
 - **Offline.** The app is installable. A service worker keeps the app shell available with no signal and never caches forecast data.
-- **Tests.** Node's built-in test runner runs 457 unit and DOM tests, Playwright drives headless Chromium for 192 end-to-end checks, and axe-core checks accessibility.
+- **Tests.** Node's built-in test runner runs 461 unit and DOM tests, Playwright drives headless Chromium for 192 end-to-end checks, and axe-core checks accessibility.
 
 ## Challenges
 
@@ -93,7 +93,7 @@ Verified Dec 3, 2026 unless a source is named.
 
 | Number | Source |
 |---|---|
-| 457 unit and DOM tests passed | `npm test` on Node v26.8.1 |
+| 461 unit and DOM tests passed | `npm test` on Node v26.8.1 |
 | 192 headless-Chromium checks passed | `python3 tests/e2e.py` |
 | 76 benchmark checks passed | `node -e "console.log(require('./js/benchmark.js').run().passed)"` |
 | 50 self-tests passed | `node -e "console.log(require('./js/selftest.js').run().passed)"` |

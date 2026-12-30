@@ -220,7 +220,7 @@ test('i18n: all new import keys exist in EN and ES with matching placeholders', 
 test('i18n: all new whatif keys exist in EN and ES with matching placeholders', () => {
   const keys = ['whatif_h', 'whatif_intro', 'whatif_no_model', 'whatif_ozone', 'whatif_pm25',
     'whatif_pollen', 'whatif_temp', 'whatif_humidity', 'whatif_prevbad', 'whatif_risk',
-    'whatif_reset', 'whatif_contrib_h'];
+    'whatif_reset', 'whatif_contrib_h', 'whatif_note'];
   keys.forEach(k => {
     assert.ok(k in I.en, 'EN missing: ' + k);
     assert.ok(k in I.es, 'ES missing: ' + k);
@@ -247,7 +247,7 @@ test('i18n: no English copied into Spanish for new keys', () => {
     'import_not_json', 'import_not_object', 'import_not_export', 'import_confirm', 'import_empty',
     'whatif_h', 'whatif_intro', 'whatif_no_model', 'whatif_ozone', 'whatif_pm25',
     'whatif_pollen', 'whatif_temp', 'whatif_humidity', 'whatif_prevbad', 'whatif_risk',
-    'whatif_reset', 'whatif_contrib_h',
+    'whatif_reset', 'whatif_contrib_h', 'whatif_note',
     'onboard_h', 'onboard_step1', 'onboard_step2', 'onboard_step3', 'onboard_dismiss', 'onboard_done'];
   const copied = newKeys.filter(k => I.es[k] === I.en[k] && !SAME_OK.has(k));
   assert.deepEqual(copied, []);
