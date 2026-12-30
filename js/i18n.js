@@ -168,7 +168,7 @@
     // About / data
     about_h: 'Background',
     data_h: 'Your data', data_note: 'Everything stays in this browser (localStorage). There is no account or server, and nothing is tracked.',
-    ai_disclosure: 'AI coding tools wrote most of the code and tests under solo human direction.',
+    ai_disclosure: 'AI coding tools wrote most of the code and tests.',
     export: 'Export my data (JSON)', wipe: 'Delete all my data', wipe_confirm: 'Delete your plan and all check-ins from this device?', wiped: 'All data deleted.',
     sources_h: 'Sources', limits_h: 'Limits',
     // Nov 15 benchmark / verification section
@@ -443,7 +443,7 @@
     weight_col: 'Peso', feature_col: 'Condici\u00f3n', direction_col: 'Direcci\u00f3n', dir_up: 'm\u00e1s dif\u00edcil', dir_down: 'm\u00e1s f\u00e1cil',
     about_h: 'Contexto',
     data_h: 'Tus datos', data_note: 'Todo se queda en este navegador (localStorage). No hay cuenta ni servidor, y no se rastrea nada.',
-    ai_disclosure: 'Las herramientas de codificaci\u00f3n con IA escribieron la mayor parte del c\u00f3digo y las pruebas bajo direcci\u00f3n humana individual.',
+    ai_disclosure: 'Herramientas de codificaci\u00f3n con IA escribieron la mayor parte del c\u00f3digo y las pruebas.',
     export: 'Exportar mis datos (JSON)', wipe: 'Borrar todos mis datos', wipe_confirm: '\u00bfBorrar tu plan y todos tus registros de este dispositivo?', wiped: 'Se borraron todos los datos.',
     sources_h: 'Fuentes', limits_h: 'L\u00edmites',
     nav_verify: 'Verificaci\u00f3n',

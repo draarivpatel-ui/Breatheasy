@@ -80,7 +80,7 @@ BreatheEasy is plain HTML, CSS, and JavaScript with no framework, no build step,
 
 JavaScript (plain, no framework), HTML, CSS, the Open-Meteo Air Quality, Weather, and Geocoding APIs, the Node.js built-in test runner, and Playwright and axe-core for tests only. None of the test tools ship to users.
 
-AI coding tools wrote most of the code and tests under solo human direction.
+AI coding tools wrote most of the code and tests.
 
 ## Try it out
 

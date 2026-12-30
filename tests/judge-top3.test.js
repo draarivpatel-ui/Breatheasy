@@ -35,7 +35,7 @@ test('AI disclosure key exists in both EN and ES dictionaries', () => {
 });
 
 test('EN AI disclosure matches the required sentence', () => {
-  assert.equal(i18n.en.ai_disclosure, 'AI coding tools wrote most of the code and tests under solo human direction.');
+  assert.equal(i18n.en.ai_disclosure, 'AI coding tools wrote most of the code and tests.');
 });
 
 test('ES AI disclosure is present, accented, and not a copy of EN', () => {
@@ -54,7 +54,7 @@ test('EN and ES AI disclosure have matching placeholders (none expected)', () =>
 });
 
 test('README AI disclosure matches the in-app sentence exactly', () => {
-  assert.ok(read('README.md').includes('AI coding tools wrote most of the code and tests under solo human direction.'),
+  assert.ok(read('README.md').includes('AI coding tools wrote most of the code and tests.'),
     'README AI disclosure diverges from the in-app sentence');
 });
 
